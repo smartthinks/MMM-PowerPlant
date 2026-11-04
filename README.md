@@ -101,8 +101,8 @@ This example includes all standard module settings. Replace the uppercase placeh
          showExtraData: false,
          showStatusDetails: false,
       // HomeWizard meters
-         p1Ip: "YOUR_P1_METER_IP_ADDRESS",
-         waterIp: "YOUR_WATER_METER_IP_ADDRESS", // use "" when no water meter is connected
+         P1_IP: "YOUR_P1_METER_IP_ADDRESS",
+         WM_IP: "YOUR_WATER_METER_IP_ADDRESS", // use "" when no water meter is connected
       // GoodWe solar data
          solarSource: "auto",
          solarModuleName: "MMM-Goodwe-SemsPortal-V3",
@@ -176,8 +176,8 @@ The Powerwall balloon is designed to show current charging/discharging power in 
 
 | Option | Default / setup | Description |
 | --- | --- | --- |
-| `p1Ip` | Installation-specific | Local IPv4 address of the HomeWizard P1 meter. |
-| `waterIp` | Installation-specific | Local IPv4 address of the HomeWizard Watermeter; use `""` to disable water polling. |
+| `P1_IP` | Installation-specific | Local IPv4 address of the HomeWizard P1 meter. |
+| `WM_IP` | Installation-specific | Local IPv4 address of the HomeWizard Watermeter; use `""` to disable water polling. |
 
 Meters are polled every five seconds. This is the polling frequency, not necessarily the frequency at which the connected electricity or gas meter produces a new measurement.
 
@@ -285,11 +285,13 @@ The following older spellings are accepted. Use the lower-camel-case names in ne
 
 | Alias | Preferred option |
 | --- | --- |
+| `p1Ip` | `P1_IP` |
+| `waterIp` | `WM_IP` |
 | `Showpwall` | `showPwall` |
 | `Showheatpump` | `showHeatpump` |
 | `Showcharger` | `showCharger` |
 
-When both are specified, a boolean alias takes precedence. Avoid defining both spellings.
+For device visibility, a boolean alias takes precedence. For meter addresses, `P1_IP` and `WM_IP` take precedence over their legacy names when provided. An empty string disables polling for that meter. Avoid defining both spellings.
 
 ## GoodWe private settings
 
