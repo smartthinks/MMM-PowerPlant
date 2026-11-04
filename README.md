@@ -7,11 +7,19 @@ See how solar generation, grid import and export, and home consumption relate to
 English is the default language. Dutch, German and French translations are included.
 
 ## House view
-![Powerplant animated house with energy flows](docs/images/powerplant-house.gif)
+
+<p align="center">
+  <img src="docs/images/powerplant-house.gif" alt="Powerplant animated house with energy flows" width="760">
+</p>
+
 Display the house, energy flows and selected status balloons. Each balloon can be switched independently from its device.
 
 ## Full dashboard
-![Powerplant animated dashboard with energy readings](docs/images/powerplant-dashboard.gif)
+
+<p align="center">
+  <img src="docs/images/powerplant-dashboard.gif" alt="Powerplant animated dashboard with energy readings" width="560">
+</p>
+
 Enable `showExtraData` to add the energy summary, daily solar yield, water readings, gas meter total and source information below the house.
 
 ## Features
