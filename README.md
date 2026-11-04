@@ -66,6 +66,27 @@ When updating, replace the complete module directory so scripts, translations an
 
 ## Configuration
 
+### Choosing configuration values
+
+- Use JavaScript booleans `true` and `false` without quotes.
+- Put text choices such as `"weather"` in quotes and use the spelling shown in the tables.
+- Replace `YOUR_…` placeholders with your own device information.
+- Omitted options use their documented defaults. Restart MagicMirror after changing configuration.
+
+| Setting | When enabled (`true`) | When disabled (`false`) |
+| --- | --- | --- |
+| `showAnimation` | Show the house and animated energy lines. | Show data only. |
+| `showExtraData` | Add the information below the house. | Use the compact house view. Data-only mode still shows data. |
+| `showStatusDetails` | Add available source details inside the main balloons. | Keep source details hidden; normal energy readings remain. |
+| `showPwall`, `showHeatpump`, `showCharger`, `showChimney` | Show the device group and its enabled indicators. | Hide that device group, including its lines and balloon. |
+| `show…Status` | Allow the corresponding status balloon when its device and data are available. | Hide only the corresponding balloon or status labels. |
+| `showIndoorUnits` | Show indoor-unit graphics, including units that are off. | Hide indoor-unit graphics and their room indicators. |
+| `heatpumpEnabled` | Read local Mitsubishi unit status. | Stop local Mitsubishi polling; visibility is controlled separately. |
+| `allowEstimatedHomePower` | Allow a home estimate using delayed SEMS readings. | Require suitable current data, except for an enabled night estimate. |
+| `estimateNightHome` | Allow the P1-based estimate under the documented night conditions. | Disable that night-specific estimate. |
+
+The outer MagicMirror `disabled` flag works differently: `disabled: true` disables the entire module.
+
 This example includes all standard module settings. Replace the uppercase placeholders with your own device information and set the coordinates for your location. Enable heat pump polling after configuring your indoor units.
 
 ```js
@@ -170,11 +191,13 @@ Meters are polled every five seconds. This is the polling frequency, not necessa
 | `allowEstimatedHomePower` | `false` | Allow a home-consumption estimate using delayed SEMS PV data together with P1 data. The example enables it explicitly. |
 | `estimateNightHome` | `true` | Allow a P1-based home estimate when the calculated sun position is well below the horizon and PV is zero or unavailable. |
 
-Source selection:
+#### `solarSource`: where solar readings come from
 
-- `"auto"`: use a matching active GoodWe module if present at startup; otherwise use the standalone SEMS+ connection.
-- `"goodweModule"`: require the matching GoodWe module to remain enabled. No standalone fallback is selected in this mode.
-- `"sems"`: use the standalone SEMS+ connection directly.
+| Value | Behaviour | When to use |
+| --- | --- | --- |
+| `"auto"` | Select a matching active GoodWe module at startup; otherwise connect to SEMS+ directly. | Use either available source automatically. |
+| `"goodweModule"` | Read from the module named by `solarModuleName`; no standalone fallback. | Share data from an enabled, compatible GoodWe module. |
+| `"sems"` | Connect to SEMS+ directly using the private GoodWe settings. | Run Powerplant without a separate GoodWe module. |
 
 Standalone SEMS data is requested every three minutes. Actual cloud readings may be older. In `"auto"` mode, source selection happens at module startup; restart MagicMirror after enabling or disabling a separate source module.
 
@@ -190,6 +213,26 @@ EV charging and heat pump usage are already part of total home consumption; do n
 | `daylightMode` | `"auto"` | Automatic selection, or a fixed `"day"`, `"morning"`, `"evening"` or `"night"` scene. |
 | `latitude` | Installation-specific | Latitude in decimal degrees, from −90 to 90. |
 | `longitude` | Installation-specific | Longitude in decimal degrees, from −180 to 180. |
+
+#### `daylightSource`: where daylight comes from
+
+| Value | Behaviour | Requirements / fallback |
+| --- | --- | --- |
+| `"weather"` | Follow the existing weather module’s sunrise and sunset times. | No additional API key. Falls back to position and clock calculation when sun times are unavailable. |
+| `"position"` | Calculate daylight from the sun’s position. | Correct `latitude`, `longitude` and system time; no weather module required. |
+| `"clock"` | Follow fixed local hours: night 22:00–06:00, morning 06:00–09:00, day 09:00–18:00, evening 18:00–22:00. | Uses the system clock rather than seasonal sunrise/sunset times. |
+
+#### `daylightMode`: automatic or fixed appearance
+
+| Value | Behaviour |
+| --- | --- |
+| `"auto"` | Switch scenes automatically using `daylightSource`. |
+| `"day"` | Keep the daytime scene. |
+| `"morning"` | Keep the morning scene. |
+| `"evening"` | Keep the evening scene. |
+| `"night"` | Keep the nighttime scene. |
+
+These options select the appearance of the house. A fixed scene does not fabricate solar production or replace meter readings.
 
 With `"weather"`, Powerplant reuses today's sunrise/sunset data from an existing weather module:
 
@@ -301,7 +344,7 @@ Set language and time notation in the **global** MagicMirror configuration, outs
 
 ```js
 language: "en", // "en", "nl", "de", "fr"
-timeFormat: 24,
+timeFormat: 24, // 24-hour clock; use 12 for a 12-hour clock
 ```
 
 English is the fallback language. Translated titles, status messages, source details and number formatting follow the selected language. Custom room names remain unchanged.
