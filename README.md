@@ -1,12 +1,12 @@
 # MMM-Powerplant
 
-**1.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
+Versie **1.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
 
 See how solar generation, grid import and export, and home consumption relate to one another. Powerplant brings these readings together in a house scene with optional heat pump, EV charger, battery and gas indicators.
 
 English is the default language. Dutch, German and French translations are included.
 
-![Voorbeeld](https://github.com/smartthinks/MMM-PowerPlant/docs/images/powerplant-house.gif)
+[Voorbeeld](https://github.com/smartthinks/MMM-PowerPlant/docs/images/powerplant-house.gif)
 
 
 [Christmas](#christmas) · [Fireworks](#fireworks) · [Nederlandse handleiding](README.nl.md)
