@@ -10,11 +10,7 @@ English is the default language. Dutch, German and French translations are inclu
 
 ## House view
 
-<p align="center">
-  <img src="docs/images/house-mirror.jpg" alt="Mirror field test showing the Christmas house, solar generation, grid readings and energy flows" width="760">
-</p>
-
-Photo from a mirror field test with Christmas decorations and actual meter readings. Each balloon can be switched independently from its device.
+Each balloon can be switched independently from its device.
 
 ## Full dashboard
 

@@ -6,9 +6,7 @@ Versie 1.0 toont zonneproductie, woningverbruik en netafname of teruglevering in
 
 ## Het huis en het dashboard
 
-Deze foto van de praktijktest op de spiegel toont het huis met de kerstversiering, energiestromen en gemeten waarden. Met `showExtraData: true` verschijnt onder het huis ook het dashboard.
-
-![Woning op de spiegel met zonneproductie, woningverbruik en dagtotalen](docs/images/house-mirror.jpg)
+Met `showExtraData: true` verschijnt onder het huis ook het dashboard.
 
 ## Installeren
 
