@@ -1,6 +1,14 @@
 # MMM-Powerplant
 
-Versie 4.4.0 toont zonneproductie, woningverbruik en netafname of teruglevering in een huis op je MagicMirror². Je kunt er een HomeWizard-watermeter, gasverbruik, Mitsubishi-airco’s en een externe laadpaalbron bij tonen. De interface ondersteunt Nederlands, Engels, Duits en Frans.
+Versie 1.0 toont zonneproductie, woningverbruik en netafname of teruglevering in een huis op je MagicMirror². Je kunt er een HomeWizard-watermeter, gasverbruik, Mitsubishi-airco’s en een externe laadpaalbron bij tonen. De interface ondersteunt Nederlands, Engels, Duits en Frans.
+
+[Installeren](#installeren) · [Kerstmis](#kerstmis) · [Vuurwerk](#vuurwerk)
+
+## Het huis en het dashboard
+
+Dit is de woningafbeelding die de module overdag gebruikt. Op de spiegel komen daar de actuele meetwaarden en energiestromen bij. Met `showExtraData: true` verschijnt onder het huis ook het dashboard.
+
+![Huidige woning met dakkapel, zonnepanelen en warmtepomp](assets/day-dormer-interior.png)
 
 ## Installeren
 
@@ -58,17 +66,41 @@ Voeg `locatie,` toe aan het hoofdobject `config`. Powerplant leest dit voor dagl
 
 De sneeuwlaag volgt de geschatte sneeuwdiepte van Open-Meteo. Ze verschijnt boven 1 mm en verdwijnt bij 0 mm. Powerplant bewaart de laatst ontvangen toestand per locatie. Met `showSnow: false` schakel je zowel de sneeuwlaag als de aanvragen uit.
 
-## Weergave en feestdagen
+## Weergave
 
 | Instelling | Standaard | Werking |
 | --- | --- | --- |
 | `showAnimation` / `showExtraData` | `true` / `false` | Huis met energiestromen. Extra gegevens voegen het overzicht onder het huis toe. |
 | `showIndoorUnits` / `showHeatpumpStatus` | Beide `true` | Binnenunits en hun status. Bij actieve units toont het label de stand en ingestelde temperatuur. |
 | `showGridImportToday` / `showGridExportToday` | Beide `true` | Afname en teruglevering sinds middernacht. De terugleverballon verschijnt na de eerste gemeten teruglevering. |
-| `showChristmas` | `true` | Groene kerstboom met twinkellichtjes, arrenslee en neonbord. |
-| `christmasStart` / `christmasEnd` | `"06-12"` / `"06-01"` | Jaarlijks vanaf 6 december tot en met 5 januari. |
-| `fireworks` | `{ start: "31-12 22:00", durationMinutes: 480 }` | Jaarlijkse start op lokale tijd. Kies 1 tot 1440 minuten of gebruik een lege starttijd om de show uit te zetten. |
 
 De dagtotalen gebruiken de tijdzone van de spiegel. Als de eerste meting pas na middernacht binnenkomt, vermeldt de tooltip dat een deel van de dag ontbreekt. De ballon toont de gemeten waarde met eenheid.
+
+## Kerstmis
+
+Van **6 december tot en met 5 januari** verschijnen de groene kerstboom met twinkelende lampjes, de arrenslee en het neonbord. De periode keert jaarlijks terug. Gebruik dag-maand voor beide datums. De versiering verdwijnt aan het begin van `christmasEnd`, in de ingestelde tijdzone van de spiegel. Met `showChristmas: false` schakel je de versiering uit.
+
+![De kerstboom, de arrenslee op het dak en het neonbord in het raam](docs/images/christmas-v1.jpg)
+
+## Vuurwerk
+
+De standaardshow begint op **31 december om 22.00 uur** en eindigt op **1 januari om 06.00 uur**. De starttijd volgt de lokale klok van de spiegel. Gebruik `DD-MM HH:MM` en een duur van 1 tot 1440 minuten. Kerstmis en vuurwerk hebben elk hun eigen instelling.
+
+Neem deze vier instellingen over in het bestaande `config`-blok van de module. Het volledige voorbeeld laat zien waar ze horen.
+
+```js
+{
+  module: "MMM-Powerplant",
+  position: "middle_center",
+  config: {
+    showChristmas: true,
+    christmasStart: "06-12",
+    christmasEnd: "06-01",
+    fireworks: { start: "31-12 22:00", durationMinutes: 480 }
+  }
+}
+```
+
+**Live testen.** Zet `fireworks.start` op de datum van vandaag en een tijd een paar minuten vooruit. Gebruik `durationMinutes: 3`, sla op en herstart MagicMirror vóór de starttijd. Voor een kersttest kies je de datum van vandaag als `christmasStart` en morgen als `christmasEnd`. Zet na de test de datums terug. Een lege starttijd (`fireworks: { start: "" }`) schakelt alleen het vuurwerk uit.
 
 De [Engelse handleiding](README.md) bevat alle weergaveschakelaars, de externe meldingen, de berekening van het woningverbruik en hulp bij ontbrekende meetwaarden.

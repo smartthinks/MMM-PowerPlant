@@ -1,24 +1,22 @@
 # MMM-Powerplant
 
-**4.4.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
+**1.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
 
 See how solar generation, grid import and export, and home consumption relate to one another. Powerplant brings these readings together in a house scene with optional heat pump, EV charger, battery and gas indicators.
 
 English is the default language. Dutch, German and French translations are included.
 
+[Christmas](#christmas) · [Fireworks](#fireworks) · [Nederlandse handleiding](README.nl.md)
+
 ## House view
 
 <p align="center">
-  <img src="docs/images/powerplant-house.gif" alt="Powerplant animated house with energy flows" width="760">
+  <img src="assets/day-dormer-interior.png" alt="Powerplant daytime house artwork" width="760">
 </p>
 
 Display the house, energy flows and selected status balloons. Each balloon can be switched independently from its device.
 
 ## Full dashboard
-
-<p align="center">
-  <img src="docs/images/powerplant-dashboard.gif" alt="Powerplant animated dashboard with energy readings" width="560">
-</p>
 
 Enable `showExtraData` to add the energy summary, daily solar yield, water readings, gas meter total and source information below the house.
 
@@ -35,7 +33,6 @@ Enable `showExtraData` to add the energy summary, daily solar yield, water readi
 - House view, full dashboard or data-only display.
 - Whole-module scaling through a CSS variable.
 
-[Nederlandse handleiding](README.nl.md)
 
 ## Requirements
 
@@ -240,7 +237,7 @@ No additional weather API key or request is needed. The scene stays in day mode 
 
 With `"position"`, daylight is determined from the calculated sun position. With `"clock"`, fixed local time ranges are used: night 22:00–06:00, morning 06:00–09:00, day 09:00–18:00 and evening 18:00–22:00.
 
-### Shared location and seasonal display
+### Shared location and snow
 
 Define a single `locatie` object above the main MagicMirror configuration and add `locatie,` inside that configuration. Other modules can reuse the same values. The following coordinates illustrate London.
 
@@ -253,13 +250,37 @@ A valid global pair overrides module coordinates for daylight and snow. With no 
 | Option | Default | Effect |
 | --- | --- | --- |
 | `transparentBackground` / `showWeatherBackground` | Both `true` | Transparent scene and weather symbol behind the roof. Weather symbols follow incoming weather notifications. |
-| `showChristmas` | `true` | Tree with twinkling lights, sleigh and window sign during the configured period. |
-| `christmasStart` / `christmasEnd` | `06-12` / `06-01` | Annual day-month range. The start is inclusive and the end is exclusive. |
-| `fireworks` | `{ start: "31-12 22:00", durationMinutes: 480 }` | Annual local start and duration of 1–1440 minutes. An empty start disables the show. |
 | `showGridImportToday` / `showGridExportToday` | Both `true` | Daily P1 energy totals. The export card appears after the first measured export that day. |
 | `showPwallDayTotal` | `true` | Displays a positive external battery day total received via `POWERPLANT_POWERWALL_DAY_DATA` with fields `day` (YYYY-MM-DD) and `kwh`. |
 
 Daily grid counters persist in `~/.config/magicmirror/powerplant-grid-day.json`. If the first measurement arrives partway through the day, the tooltip explains the partial coverage.
+
+## Christmas
+
+The green tree with twinkling lights, rooftop sleigh and neon window sign appear from **6 December through 5 January** each year. Enter both dates as day-month. Decorations disappear at the start of `christmasEnd` in the configured mirror time zone. Set `showChristmas: false` to disable them.
+
+![Christmas decorations in the house view](docs/images/christmas-v1.jpg)
+
+## Fireworks
+
+The default show runs from **31 December at 22:00 until 1 January at 06:00** on the mirror’s local clock. Set the annual start as `DD-MM HH:MM` and the duration to an integer from 1 to 1440 minutes. Christmas and fireworks can be enabled separately.
+
+Copy the four seasonal settings into the module’s existing `config` block. This example shows the complete entry.
+
+```js
+{
+  module: "MMM-Powerplant",
+  position: "middle_center",
+  config: {
+    showChristmas: true,
+    christmasStart: "06-12",
+    christmasEnd: "06-01",
+    fireworks: { start: "31-12 22:00", durationMinutes: 480 }
+  }
+}
+```
+
+**Try it on your mirror.** Set the fireworks start to today and a time a few minutes ahead. Set the duration to 3 minutes and restart MagicMirror before the start. To preview Christmas, set the start to today and the end to tomorrow. Restore your annual schedule afterwards. Use `fireworks: { start: "" }` to disable the fireworks.
 
 ### Gas day totals
 

@@ -1,6 +1,6 @@
 {
   "name": "mmm-powerplant",
-  "version": "4.4.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Local MagicMirror energy house with HomeWizard and SEMS+",
   "engines": {
