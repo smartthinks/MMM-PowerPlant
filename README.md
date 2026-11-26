@@ -1,6 +1,6 @@
-# MMM-PowerPlant
+# MMM-Powerplant
 
-**V1.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
+**4.4.0** · An animated energy dashboard for [MagicMirror²](https://magicmirror.builders/).
 
 See how solar generation, grid import and export, and home consumption relate to one another. Powerplant brings these readings together in a house scene with optional heat pump, EV charger, battery and gas indicators.
 
@@ -35,6 +35,8 @@ Enable `showExtraData` to add the energy summary, daily solar yield, water readi
 - House view, full dashboard or data-only display.
 - Whole-module scaling through a CSS variable.
 
+[Nederlandse handleiding](README.nl.md)
+
 ## Requirements
 
 - A working MagicMirror² installation using Node.js 22 or newer.
@@ -48,21 +50,16 @@ HomeWizard and Mitsubishi endpoints use local private IPv4 addresses. Configure 
 
 ## Installation
 
-Repository: [smartthinks/MMM-PowerPlant](https://github.com/smartthinks/MMM-PowerPlant).
+From your MagicMirror installation directory, run the following commands. The destination name matters on Linux.
 
-Install from the repository:
-
-```bash
-cd ~/MagicMirror/modules
-git clone https://github.com/smartthinks/MMM-PowerPlant.git
+```sh
+cd modules
+git clone https://github.com/smartthinks/MMM-PowerPlant.git MMM-Powerplant
 ```
 
-1. Download the module and place its complete directory in `MagicMirror/modules/MMM-PowerPlant`.
-2. Configure your data sources and private settings as described below.
-3. Add the module entry to the `modules` array in `config/config.js`.
-4. Restart MagicMirror.
+Add the module to the `modules` array in `config/config.js` and restart MagicMirror. To update a Git installation, run `git pull --ff-only` inside `modules/MMM-Powerplant`. No additional npm packages are required by this module.
 
-When updating, replace the complete module directory so scripts, translations and images remain together. Private settings are stored outside that directory.
+**Upgrading from the test edition.** Change the module name and any custom CSS selectors to `MMM-Powerplant`. Keep only the new module entry active. Set your own meter addresses, location and indoor units if you used bundled defaults. If you still run the test edition of the GoodWe companion, set `solarModuleName` to its installed name. Existing private settings and daily meter histories stay in the MagicMirror service account’s configuration directory.
 
 ## Configuration
 
@@ -87,11 +84,11 @@ When updating, replace the complete module directory so scripts, translations an
 
 The outer MagicMirror `disabled` flag works differently: `disabled: true` disables the entire module.
 
-This example includes all standard module settings. Replace the uppercase placeholders with your own device information and set the coordinates for your location. Enable heat pump polling after configuring your indoor units.
+This example covers the main module settings. Replace the uppercase placeholders with your own device information and set the coordinates for your location. Enable heat pump polling after configuring your indoor units.
 
 ```js
 {
-    module: "MMM-PowerPlant",
+    module: "MMM-Powerplant",
     disabled: false,
     position: "middle_center",
     config: {
@@ -133,7 +130,7 @@ This example includes all standard module settings. Replace the uppercase placeh
          heatpumpPollSeconds: 30
     }},
 ```
-position` and `disabled` belong to the MagicMirror module entry, outside its `config` object. Other MagicMirror positions, such as `bottom_right` or `bottom_center`, can also be used.
+`position` and `disabled` belong to the MagicMirror module entry, outside its `config` object. Other MagicMirror positions, such as `bottom_right` or `bottom_center`, can also be used.
 
 ### Layout and display
 
@@ -201,7 +198,7 @@ Meters are polled every five seconds. This is the polling frequency, not necessa
 
 Standalone SEMS data is requested every three minutes. Actual cloud readings may be older. In `"auto"` mode, source selection happens at module startup; restart MagicMirror after enabling or disabling a separate source module.
 
-Home consumption is calculated as **solar generation + net grid import**, subtracting battery charging power when valid battery telemetry is supplied. Export is represented by negative grid power. SEMS-based values are estimates because cloud and P1 measurements are not simultaneous. Without suitable current data, the display can retain a previous estimate or show an unavailable value. Missing data is not silently replaced by zero.
+Home consumption is calculated as **solar generation + net grid import**, subtracting battery charging power when valid battery telemetry is supplied. Export is represented by negative grid power. SEMS-based values are estimates because cloud and P1 measurements are not simultaneous. An incomplete inverter subtotal is not a complete plant measurement. With allowEstimatedHomePower explicitly enabled it may be used with fresh P1 power for an incomplete home estimate, identified in the tooltip; with estimation disabled the home value remains unavailable. An old home estimate is never carried forward alongside a new P1 reading. A complete PV sample remains usable for up to six minutes during a failed request; its timestamp is never refreshed by that failure. Without a suitable complete sample, home consumption is unavailable. Missing data is not silently replaced by zero.
 
 EV charging and heat pump usage are already part of total home consumption; do not add them again. P1 reports the net flow across phases and cannot identify which individual appliance uses gas or electricity.
 
@@ -243,13 +240,34 @@ No additional weather API key or request is needed. The scene stays in day mode 
 
 With `"position"`, daylight is determined from the calculated sun position. With `"clock"`, fixed local time ranges are used: night 22:00–06:00, morning 06:00–09:00, day 09:00–18:00 and evening 18:00–22:00.
 
+### Shared location and seasonal display
+
+Define a single `locatie` object above the main MagicMirror configuration and add `locatie,` inside that configuration. Other modules can reuse the same values. The following coordinates illustrate London.
+
+```js
+const locatie = { latitude: 51.5074, longitude: -0.1278 };
+```
+
+A valid global pair overrides module coordinates for daylight and snow. With no coordinates, daylight can use weather data or the local clock. Snow uses hourly Open-Meteo snow depth at the configured location. Cover appears above 1 mm, persists during melting and clears at 0 mm. The last valid cover is cached per location. Set `showSnow: false` to disable the layer and its requests.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `transparentBackground` / `showWeatherBackground` | Both `true` | Transparent scene and weather symbol behind the roof. Weather symbols follow incoming weather notifications. |
+| `showChristmas` | `true` | Tree with twinkling lights, sleigh and window sign during the configured period. |
+| `christmasStart` / `christmasEnd` | `06-12` / `06-01` | Annual day-month range. The start is inclusive and the end is exclusive. |
+| `fireworks` | `{ start: "31-12 22:00", durationMinutes: 480 }` | Annual local start and duration of 1–1440 minutes. An empty start disables the show. |
+| `showGridImportToday` / `showGridExportToday` | Both `true` | Daily P1 energy totals. The export card appears after the first measured export that day. |
+| `showPwallDayTotal` | `true` | Displays a positive external battery day total received via `POWERPLANT_POWERWALL_DAY_DATA` with fields `day` (YYYY-MM-DD) and `kwh`. |
+
+Daily grid counters persist in `~/.config/magicmirror/powerplant-grid-day.json`. If the first measurement arrives partway through the day, the tooltip explains the partial coverage.
+
 ### Gas day totals
 
 Timezone handling is automatic. Powerplant follows the shared MagicMirror timezone or the enabled clock module’s timezone, falling back to the system timezone. No module-specific timezone configuration is required. Invalid timezone names fall back to the system timezone.
 
 Gas readings are assigned to a day using their **meter timestamp**, interpreted in the resolved MagicMirror timezone. If no timezone is configured, the system timezone of the MagicMirror machine is used. No separate gas-meter timezone setting is needed. The day runs from local midnight to local midnight. Summer/winter time changes are handled as calendar days, which may contain 23 or 25 actual hours. MagicMirror's `timeFormat: 24` only changes time notation; it does not define the gas day.
 
-The first day after initial setup is incomplete and is shown with **≥** before the accumulated amount. The baseline is preserved across restarts in `~/.config/magicmirror/powerplant-gas.json`. Long interruptions, meter resets or timezone changes may start a new partial baseline. Boundary readings are interval estimates because the gas meter updates periodically.
+The first day after initial setup is incomplete and shows the measured amount with a tooltip indicating partial coverage. The baseline is preserved across restarts in `~/.config/magicmirror/powerplant-gas.json`. Long interruptions, meter resets or timezone changes may start a new partial baseline. Boundary readings are interval estimates because the gas meter updates periodically.
 
 The chimney plume indicates an observed increase in gas consumption, not an instantaneous boiler on/off signal. A repeated identical reading cannot keep the indication active indefinitely. Missing or stale P1 communication stops the plume. Gas used for cooking or hot water may also activate it.
 
@@ -261,7 +279,7 @@ The chimney plume indicates an observed increase in gas consumption, not an inst
 | `heatpumpPollSeconds` | `30` | Seconds between room-status requests; minimum 20 seconds. |
 | `heatpumpUnits` | Not set | Optional array of unit definitions overriding the central `mitsubishi.json` file. |
 
-Local status uses the WF-RAC / Smart M-Air `getAirconStat` endpoint. The connection reads unit status; it does not switch units on or off or change temperatures. Heating produces red waves and cooling produces blue waves. A current operating mode does not establish measured electrical power.
+Local status uses the WF-RAC / Smart M-Air `getAirconStat` endpoint. The connection reads unit status; it does not switch units on or off or change temperatures. Heating produces red waves and cooling produces blue waves. An operating mode does not establish measured electrical power.
 
 Configure units in `~/.config/magicmirror/mitsubishi.json` before enabling polling:
 
@@ -281,7 +299,7 @@ The optional `heatpumpUnits` array uses the same object format as `units` above 
 
 ### Compatibility aliases
 
-The following older spellings are accepted. Use the lower-camel-case names in new configurations.
+The following older spellings are accepted. Use the preferred option names in new configurations.
 
 | Alias | Preferred option |
 | --- | --- |
@@ -295,17 +313,7 @@ For device visibility, a boolean alias takes precedence. For meter addresses, `P
 
 ## GoodWe private settings
 
-For the standalone SEMS+ connection, create `~/.config/magicmirror/goodwe.json` under the account running MagicMirror:
-
-```json
-{
-  "username": "your-sems-account@example.com",
-  "password": "YOUR_SEMS_PASSWORD",
-  "powerstationId": "YOUR_STATION_ID"
-}
-```
-
-Keep credentials outside `config.js` and the module directory. The helper reads them on the server; they are not sent to the browser.
+Standalone SEMS+ reads the private JSON file `~/.config/magicmirror/goodwe.json` of the account running MagicMirror. Its required string fields are `username`, `password` and `powerstationId`. Enter their values locally, outside the repository and browser configuration. Alternatively configure the service environment below.
 
 Supported environment variables:
 
@@ -356,7 +364,7 @@ English is the fallback language. Translated titles, status messages, source det
 Add this to the custom stylesheet actually loaded by your MagicMirror installation:
 
 ```css
-.MMM-PowerPlant {
+.MMM-Powerplant {
     --powerplant-scale: 0.8;
 }
 ```
@@ -387,11 +395,11 @@ The downstream colour indicates the current net import situation; it is not a ph
 | Device visible but no status balloon | Its `show…Status` setting, current data availability and whether the device is active. |
 | Powerwall says “Not connected yet” | A live battery integration has not been provided. |
 | No indoor-unit status | Central room definitions, local network access and `heatpumpEnabled`. |
-| Gas total starts with ≥ | Only part of the current day has been measured; the full day baseline is unavailable. |
-| Module does not scale | Correct `.MMM-PowerPlant` selector, active custom stylesheet, and no conflicting CSS override. |
+| Gas tooltip indicates partial coverage | Only part of the current day has been measured; the full day baseline is unavailable. |
+| Module does not scale | Correct `.MMM-Powerplant` selector, active custom stylesheet, and no conflicting CSS override. |
 
 If PM2 manages MagicMirror, restart the process using its actual name, for example `pm2 restart mm` when the process is named `mm`.
 
 ## License
 
-MIT. See the repository's `LICENSE` file.
+[MIT](LICENSE). Weather icon attribution is in [assets/weather/SOURCE.md](assets/weather/SOURCE.md).

@@ -1,0 +1,157 @@
+.powerplant{box-sizing:border-box;color:#eee;font-family:Arial,sans-serif;line-height:1.4;background:#08090e;border:1px solid #292a36;border-radius:22px;padding:24px;max-width:100%;text-align:left}.powerplant *{box-sizing:border-box}.pp-header{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-title{font-size:18px;letter-spacing:5px}.pp-badge{font-size:10px;color:#dec6a6;border:1px solid #5c4e43;border-radius:20px;padding:6px 10px}.pp-scene{position:relative;margin-top:12px}.pp-house{display:block;width:100%;border-radius:12px}.pp-flow{position:absolute;inset:0}.pp-card{background:rgba(16,19,29,.9);border:1px solid #343747;border-radius:13px;padding:12px 16px}.pp-label{display:block;font-size:10px;letter-spacing:1px;color:#aaaeba}.pp-card strong{display:block;font-size:22px;font-weight:500;color:#fff}.pp-solar{position:absolute;top:2%;left:4%;border-color:#343747}.pp-home{position:absolute;bottom:3%;left:35%;border-color:#343747}.pp-grid{position:absolute;right:0;top:38%;border-color:#9083bd}.pp-arrow{position:absolute;color:#b7dfc4;font-size:32px}.pp-arrow-solar{left:25%;top:21%}.pp-arrow-grid{right:20%;top:54%}.pp-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.pp-bottom .pp-card{padding:10px}.pp-bottom strong{font-size:18px}.pp-times{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#999eac;margin-top:18px}.pp-note{font-size:11px;color:#8e92a0;margin:12px 0 0}@media(max-width:600px){.pp-bottom{grid-template-columns:repeat(2,1fr)}.pp-card{padding:7px}.pp-card strong{font-size:17px}.pp-label{font-size:8px}.powerplant{padding:14px}.pp-badge{font-size:8px}.pp-title{font-size:14px}}
+
+.pp-streams{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.pp-stream{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px currentColor)}.pp-stream.solar{stroke:#ffdb78;color:#ffdb78}.pp-stream.import{stroke:#c5b0ff;color:#c5b0ff}.pp-stream.export{stroke:#70efc3;color:#70efc3}.pp-stream.flowing{stroke-dasharray:3 15;animation:pp-current 1s linear infinite}.pp-stream.idle{stroke:#626778;stroke-width:2;stroke-dasharray:4 10;opacity:.35;filter:none}.pp-card{position:relative}.pp-solar,.pp-home,.pp-grid{position:absolute}.pp-flow-summary{display:flex;flex-direction:column;gap:6px;border-left:3px solid #a6d7bf;padding:10px 14px;margin-top:14px;font-size:15px}.pp-flow-summary span{color:#b4bbca;font-size:13px}@keyframes pp-current{to{stroke-dashoffset:-36}}@media(prefers-reduced-motion:reduce){.pp-stream.flowing{animation:none}}
+/* Woning rechts; netafname/teruglevering onder de omvormer. */
+.pp-home{left:auto;bottom:auto;right:0;top:38%}
+.pp-grid{right:auto;top:auto;bottom:3%;left:35%}
+.pp-house{transition:filter 2s ease}.pp-scene{isolation:isolate;overflow:hidden;border-radius:12px;background:var(--sky)}.pp-daylight-glow{position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;background:var(--glow);opacity:.35;transition:background 2s}.pp-flow{z-index:1}.pp-day{--sky:#577d9c;--glow:linear-gradient(160deg,#91caff88,transparent 65%);background:#101b29}.pp-day .pp-house{filter:brightness(1.25) saturate(.68) hue-rotate(325deg)}.pp-morning{--sky:#ad735b;--glow:linear-gradient(120deg,#ffb57977,transparent 75%);background:#1c1820}.pp-morning .pp-house{filter:brightness(1.08) saturate(.85)}.pp-evening{--sky:#4b244e;--glow:linear-gradient(140deg,#c17cb333,transparent);background:#100d18}.pp-night{--sky:#101d42;--glow:linear-gradient(160deg,#285caa66,transparent 75%);background:#070d1b}.pp-night .pp-house{filter:brightness(.6) saturate(.65) hue-rotate(12deg)}select{background:#252936;color:#fff;padding:9px;border:1px solid #555;border-radius:8px}
+.pp-weather-source{display:none!important}
+nav label{font-size:12px;color:#b8bfd0;display:flex;gap:8px;align-items:center}input{background:#252936;color:#fff;border:1px solid #555;border-radius:8px;padding:9px;width:118px}.pp-day .pp-house{filter:none}.pp-day .pp-daylight-glow{opacity:0}.pp-night .pp-house{filter:brightness(.48) saturate(.4) hue-rotate(25deg)}
+.pp-night .pp-house{filter:none}.pp-night .pp-daylight-glow{opacity:0}
+.pp-wallbox{filter:drop-shadow(2px 3px 2px #0008)}.pp-wallbox.charging{filter:drop-shadow(0 0 5px #70efc366)}.pp-stream.charger{stroke:#6ee7ff;color:#6ee7ff}.pp-charger{position:absolute;left:3%;top:57%;border-color:#6ee7ff;padding:8px 10px}.pp-charger strong{font-size:18px}
+
+.pp-air path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 12 26 15;animation:pp-airflow 1.8s linear infinite;opacity:.8;filter:drop-shadow(0 0 5px currentColor)}.pp-air.heating{stroke:#ff7866;color:#ff7866}.pp-air.cooling{stroke:#6dcaff;color:#6dcaff}.pp-hp-status{position:absolute;top:26%;left:2%;padding:7px 10px}.pp-hp-status strong{font-size:17px}.pp-hp-status.heating{border-color:#ff7866}.pp-hp-status.cooling{border-color:#6dcaff}@keyframes pp-airflow{to{stroke-dashoffset:-63}}@media(prefers-reduced-motion:reduce){.pp-air path{animation:none}}
+/* Keep the heatpump cabinet visible while its operating status is displayed. */
+.pp-hp-status{top:15%;left:30%}
+/* Let MagicMirror's own region text alignment position this module. */
+.powerplant{display:inline-block;vertical-align:top}
+
+/* Compact mode: only the house scene and its animated device/energy flows. */
+.powerplant.pp-house-only{padding:0;border:0;background:transparent;border-radius:0}
+.pp-house-only .pp-scene{margin-top:0}
+
+.pp-data-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.pp-data-values .pp-card{position:static;inset:auto;padding:12px}
+.pp-data-values .pp-card strong{font-size:22px}
+@media(max-width:600px){.pp-data-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pp-source{display:block;color:#a9b3c5;font-size:9px;margin-top:4px;max-width:180px}.pp-card.pp-stale{border-style:dashed}.pp-card.pp-stale strong{color:#aaa}
+
+.pp-battery-lit{filter:drop-shadow(0 0 2px currentColor)}.pp-battery-percent{fill:#fff;stroke:#111823;stroke-width:3px;paint-order:stroke;font:600 13px Arial,sans-serif}
+
+.pp-device-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;border-radius:12px}
+.pp-device-pwall{clip-path:polygon(25.7% 58%,40% 58%,40% 79%,25.7% 79%)}
+.pp-device-heatpump{clip-path:polygon(21.8% 31%,35.8% 31%,35.8% 46%,21.8% 46%)}
+.pp-device-charger{clip-path:polygon(13.4% 51%,20.5% 51%,20.5% 69%,13.4% 69%)}
+.pp-morning .pp-device-layer{filter:brightness(1.08) saturate(.85)}
+.pp-stream.heatpump-electric{stroke:#c6b2ff;color:#c6b2ff}
+.pp-stream.battery-electric{stroke:#77e4ad;color:#77e4ad}
+.pp-stream.battery-electric.idle{stroke:#a7b4c8;opacity:.7;stroke-dasharray:2 5}
+
+.pp-indoor{position:absolute;z-index:1;line-height:1;pointer-events:none}.pp-indoor-photo{display:block;width:100%;height:auto;border:0;background:transparent;filter:drop-shadow(1px 2px 2px #0005)}
+.pp-indoor.heating .pp-indoor-photo{filter:drop-shadow(0 0 2px #ff7c5655)}.pp-indoor.cooling .pp-indoor-photo{filter:drop-shadow(0 0 2px #60c5ff66)}
+.pp-room-label{position:absolute;top:110%;left:50%;transform:translateX(-50%);width:max-content;max-width:145px;font-size:8px;color:#fff;background:#141b29cc;border-radius:4px;padding:3px 5px;line-height:1.3;white-space:normal;text-align:center}
+.pp-room-air path{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-dasharray:6 5;animation:pp-room-air 1.8s linear infinite;opacity:.8}.pp-room-air.heating{stroke:#ff7866}.pp-room-air.cooling{stroke:#70ccff}@keyframes pp-room-air{to{stroke-dashoffset:-33}}
+.pp-climate-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:11px;color:#c1c9d6}.pp-climate-summary span{padding:6px 8px;background:#111a28;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.pp-room-air path{animation:none}}
+
+.pp-indoor-slaapkamer-voor .pp-indoor-photo{transform:none}
+
+.pp-window-mullion{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(74.25% 25%,75.2% 25%,75.6% 54%,74.6% 54%)}
+
+.pp-window-mullion-rear{clip-path:polygon(42.1% 26%,43% 26%,43% 44%,42.1% 44%)}
+
+.pp-indoor-slaapkamer-achter .pp-indoor-photo{transform:perspective(130px) rotateY(38deg) rotateZ(-4deg);transform-origin:left center}
+
+.pp-scene .pp-grid{top:89%;bottom:auto;left:53%;right:auto;transform:translateX(-50%);padding:6px 12px;line-height:1.2}
+.pp-scene .pp-grid strong{font-size:20px}
+
+.pp-scene .pp-charger{left:0;right:auto;padding:8px}.pp-scene .pp-charger .pp-label{font-size:9px;letter-spacing:.5px}
+
+.pp-stream.distribution{stroke:#d5d7ee;color:#d5d7ee}
+
+.pp-stream.flowing.mixed-solar,.pp-stream.flowing.mixed-import{stroke-dasharray:3 33}.pp-stream.flowing.mixed-import{animation-name:pp-current-import}@keyframes pp-current-import{from{stroke-dashoffset:18}to{stroke-dashoffset:-18}}
+
+.pp-stream.charger{stroke:#38bdf8;color:#38bdf8}.pp-stream.heatpump-electric{stroke:#f87171;color:#f87171}.pp-stream.battery-electric{stroke:#4ade80;color:#4ade80}
+
+.pp-stream.export{stroke:#c5b0ff;color:#c5b0ff}
+
+.pp-scene .pp-home{left:auto;right:0;top:57%;bottom:auto;width:112px;max-width:16%;padding:8px}.pp-scene .pp-home .pp-label{font-size:8px;letter-spacing:.3px}.pp-scene .pp-home strong{font-size:18px}
+
+.pp-stream.supply-grid{stroke:#f87171;color:#f87171}.pp-stream.supply-pv{stroke:#4ade80;color:#4ade80}
+
+.pp-scene{overflow:visible}.pp-scene .pp-home{right:1%}
+
+/* Complete module scale, inherited from MagicMirror custom.css. */
+.powerplant{zoom:var(--powerplant-scale,1)}
+
+/* Light condensation plume, active only after a fresh rising gas reading. */
+.pp-smoke ellipse{fill:#edf0f1;opacity:0;transform-box:fill-box;transform-origin:center;animation:pp-gas-smoke 5.5s linear infinite;filter:blur(1.2px)}
+@keyframes pp-gas-smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.5}100%{opacity:0;transform:translate(21px,-61px) scale(3.5)}}
+.pp-night .pp-chimney{filter:brightness(.55)}
+.pp-evening .pp-chimney,.pp-morning .pp-chimney{filter:brightness(.8)}
+@media(prefers-reduced-motion:reduce){.pp-smoke ellipse{animation:none;opacity:.3}.pp-smoke ellipse:nth-child(2){transform:translate(5px,-12px)}.pp-smoke ellipse:nth-child(3){transform:translate(10px,-24px)}.pp-smoke ellipse:nth-child(n+4){display:none}}
+
+.pp-scene .pp-gas{position:absolute;left:57.5%;top:4.5%;width:max-content;padding:5px 7px}.pp-gas strong{font-size:16px}.pp-gas .pp-label{font-size:8px;letter-spacing:.4px}
+
+.pp-scene .pp-pwall-status{position:absolute;top:89%;left:32.95%;transform:translateX(-50%);width:max-content;padding:6px 12px;line-height:1.2;border-color:#4ade80}.pp-scene .pp-pwall-status strong{font-size:20px}.pp-scene .pp-pwall-status .pp-label{font-size:9px;letter-spacing:.4px}
+
+.pp-scene .pp-pwall-status.pp-pwall-unlinked strong{font-size:12px;margin-top:3px}
+
+/* Match the compact home status balloon. */
+.pp-scene .pp-solar{width:112px;max-width:16%;padding:8px}.pp-scene .pp-solar .pp-label{font-size:8px;letter-spacing:.3px}.pp-scene .pp-solar strong{font-size:18px}
+
+/* Fit energy labels to their content instead of reserving a fixed card width. */
+.pp-scene .pp-solar,.pp-scene .pp-home,.pp-scene .pp-grid,.pp-scene .pp-charger,.pp-scene .pp-hp-status{width:max-content;max-width:calc(100% - 16px);padding:6px 8px;line-height:1.2}
+.pp-scene .pp-solar .pp-label,.pp-scene .pp-home .pp-label,.pp-scene .pp-grid .pp-label,.pp-scene .pp-charger .pp-label,.pp-scene .pp-hp-status .pp-label{font-size:8px;letter-spacing:.3px;white-space:nowrap}
+.pp-scene .pp-solar strong,.pp-scene .pp-home strong,.pp-scene .pp-grid strong,.pp-scene .pp-charger strong,.pp-scene .pp-hp-status strong{font-size:18px;white-space:nowrap}
+
+/* Calendar-day energy totals beside instantaneous grid power. */
+.pp-grid-daily-row{position:absolute;right:1%;bottom:2%;display:flex;gap:8px;align-items:stretch}.pp-scene .pp-grid-daily-row .pp-card{position:relative;inset:auto;transform:none;width:max-content;max-width:none;padding:7px 9px;line-height:1.2;border-color:#343747;white-space:nowrap}.pp-grid-daily-row .pp-label{font-size:8px;letter-spacing:.3px}.pp-grid-daily-row strong{font-size:18px;margin-top:3px;font-variant-numeric:tabular-nums}@media(max-width:600px){.pp-grid-daily-row{gap:4px}.pp-scene .pp-grid-daily-row .pp-card{padding:5px}.pp-grid-daily-row strong{font-size:14px}.pp-grid-daily-row .pp-label{font-size:7px}}
+
+/* Daily and instantaneous status balloons share the same compact dimensions. */
+.pp-scene .pp-grid-daily-row .pp-card{padding:6px 8px;line-height:1.2}
+.pp-scene .pp-grid-daily-row .pp-label{font-size:8px;letter-spacing:.3px;line-height:1.2}
+.pp-scene .pp-grid-daily-row strong{font-size:18px;line-height:1.2;margin-top:0;white-space:nowrap}
+
+/* Keep instantaneous net power anchored below the original 530/545 junction. */
+.pp-scene .pp-grid-daily-row{left:53%;top:89%;right:auto;bottom:auto;transform:translateX(calc(var(--pp-grid-card-width)/-2));gap:8px}
+.pp-scene .pp-grid-daily-row .pp-card{width:var(--pp-grid-card-width);min-width:var(--pp-grid-card-width);max-width:var(--pp-grid-card-width);height:46px;padding:6px 8px;line-height:1.2}
+.pp-scene .pp-grid-daily-row .pp-label{font-size:8px;line-height:1.2;letter-spacing:0;white-space:nowrap}
+.pp-scene .pp-grid-daily-row strong{font-size:18px;line-height:1.2;margin-top:0}
+
+/* One physical size for all instantaneous and daily electrical status balloons. */
+.pp-scene .pp-solar,.pp-scene .pp-home,.pp-scene .pp-grid,.pp-scene .pp-charger,.pp-scene .pp-hp-status,.pp-scene .pp-grid-import-today,.pp-scene .pp-grid-export-today{width:var(--pp-status-width);min-width:var(--pp-status-width);max-width:var(--pp-status-width);height:46px;padding:6px 8px;line-height:1.2}
+.pp-scene .pp-solar .pp-label,.pp-scene .pp-home .pp-label,.pp-scene .pp-grid .pp-label,.pp-scene .pp-charger .pp-label,.pp-scene .pp-hp-status .pp-label,.pp-scene .pp-grid-daily-row .pp-label{font-size:7px;line-height:1.2;letter-spacing:0;white-space:nowrap}
+
+.pp-scene .pp-pwall-day{position:absolute;top:89%;left:32.95%;transform:translateX(-50%);width:var(--pp-status-width);min-width:var(--pp-status-width);max-width:var(--pp-status-width);height:46px;padding:6px 8px;line-height:1.2;border-color:#343747}
+.pp-scene .pp-pwall-day .pp-label{font-size:7px;line-height:1.2;letter-spacing:0;white-space:nowrap}.pp-scene .pp-pwall-day strong{font-size:18px;line-height:1.2;white-space:nowrap}
+
+/* Transparent scene: mask only the baked exterior backdrop, never the flow/chimney layer. */
+.powerplant.pp-transparent{background:transparent;border-color:transparent}
+.pp-transparent .pp-scene{background:transparent;border-radius:0}
+.pp-transparent .pp-daylight-glow{display:none}
+.pp-transparent .pp-house,.pp-transparent .pp-device-layer{border-radius:0;-webkit-mask-image:url('assets/house-contour.svg');mask-image:url('assets/house-contour.svg');-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.pp-weather-symbol{position:absolute;right:5%;transform:translateX(20%);top:6%;width:23%;height:auto;pointer-events:none;z-index:-1}
+.pp-scene{isolation:isolate}
+
+/* Solar production beside the weather symbol, clear of the roof. */
+.pp-scene .pp-solar{left:auto;right:4%;top:0;bottom:auto}
+
+/* All status balloons share the same neutral border. */
+.powerplant .pp-card{border-color:#343747}
+
+/* Home balloon stays beside the house; the route follows the left facade edge. */
+.pp-scene .pp-home{left:88%;right:auto;top:57%;bottom:auto}
+
+/* Kersteditie: these layers follow the full house image within its scene. */
+.pp-christmas-decorations,.pp-christmas-window{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.pp-christmas-window{background:#19120e;opacity:.44}
+.pp-night .pp-christmas-window{opacity:.68}
+.pp-christmas-dormer{clip-path:polygon(35.6% 27.6%,49.2% 25.4%,49.2% 41.6%,35.6% 42.2%)}
+.pp-christmas-gable{clip-path:polygon(65.6% 42.7%,75.6% 25.2%,83.7% 45.6%,83.7% 53.3%,65.6% 52.2%)}
+.pp-christmas-living{clip-path:polygon(65.6% 56.4%,83.7% 57%,83.7% 76.3%,65.6% 79.4%);background:#513522}
+.pp-christmas-side{clip-path:polygon(41.7% 52.2%,45.3% 51.8%,45.3% 76.6%,41.7% 76%);--side-tint:.95;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.10)),rgba(109,101,93,var(--side-tint));opacity:1}
+.pp-night .pp-christmas-side{--side-tint:.68;opacity:1}
+
+.pp-christmas-tree{position:absolute;left:44.2083%;bottom:18.875%;width:14.8%;transform:translateX(-50%);z-index:0;pointer-events:none}
+.pp-tree-branches{display:block;width:100%;height:auto}
+.pp-tree-twinkle{position:absolute;width:5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 15%,#fff3ce 22%,#ffda8477 48%,transparent 72%);opacity:0;animation:pp-tree-twinkle 12s ease-in-out infinite}
+@keyframes pp-tree-twinkle{0%,10%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}4%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.pp-tree-twinkle{animation:none}}
+
+.pp-christmas-neon{filter:contrast(1.12) brightness(1.18) drop-shadow(0 0 .5px rgba(255,220,185,.48))}
+.pp-snow-cover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.pp-indoor-slaapkamer-voor{z-index:auto}
+.pp-indoor-slaapkamer-voor .pp-room-label{top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;padding:1px 2px;font-size:clamp(5px,.58em,8px);line-height:1;white-space:nowrap}

@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+goodwe.json
+mitsubishi.json
+heatpump-units.json
+config.js

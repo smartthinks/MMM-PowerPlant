@@ -1,0 +1,107 @@
+{
+  "config": {
+    "main": [
+      {
+        "name": "Current power",
+        "enabled": true
+      },
+      {
+        "name": "Generated today",
+        "enabled": true
+      },
+      {
+        "name": "Total generated",
+        "enabled": true
+      }
+    ],
+    "left": [
+      {
+        "name": "Device Name",
+        "API_field": "dmDeviceType",
+        "enabled": false
+      },
+      {
+        "name": "Serial Number",
+        "API_field": "serialNum",
+        "enabled": false
+      },
+      {
+        "name": "Checkcode",
+        "API_field": "laCheckcode",
+        "enabled": false
+      },
+      {
+        "name": "Capacity",
+        "API_field": "capacity",
+        "enabled": false
+      },
+      {
+        "name": "Connected Date",
+        "API_field": "laConnected",
+        "enabled": false
+      },
+      {
+        "name": "Power",
+        "API_field": "InverterPowerOfPlantMonitor",
+        "enabled": false
+      },
+      {
+        "name": "AC Voltage",
+        "API_field": "acVacVol",
+        "enabled": false
+      },
+      {
+        "name": "AC Current",
+        "API_field": "acCurrent",
+        "enabled": false
+      },
+      {
+        "name": "AC Frequency",
+        "API_field": "acFrequency",
+        "enabled": false
+      },
+      {
+        "name": "AC Frequency",
+        "API_field": "acFrequency",
+        "enabled": false
+      }
+    ],
+    "right": [
+      {
+        "name": "Indoor temperature",
+        "API_field": "innerTemp",
+        "enabled": false
+      },
+      {
+        "name": "DC voltage/current 1",
+        "API_field": "dcVandC1",
+        "enabled": false
+      },
+      {
+        "name": "DC voltage/current 2",
+        "API_field": "dcVandC2",
+        "enabled": false
+      },
+      {
+        "name": "GFCI",
+        "API_field": "lab_GFCI",
+        "enabled": false
+      },
+      {
+        "name": "ISO Limit",
+        "API_field": "lab_ISO",
+        "enabled": false
+      },
+      {
+        "name": "PF",
+        "API_field": "lab_pf",
+        "enabled": false
+      },
+      {
+        "name": "Reactive power:",
+        "API_field": "lab_reactiveP",
+        "enabled": false
+      }
+    ]
+  }
+}
