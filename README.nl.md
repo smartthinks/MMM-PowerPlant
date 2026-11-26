@@ -6,9 +6,9 @@ Versie 1.0 toont zonneproductie, woningverbruik en netafname of teruglevering in
 
 ## Het huis en het dashboard
 
-Dit is de woningafbeelding die de module overdag gebruikt. Op de spiegel komen daar de actuele meetwaarden en energiestromen bij. Met `showExtraData: true` verschijnt onder het huis ook het dashboard.
+Deze foto van de praktijktest op de spiegel toont het huis met de kerstversiering, energiestromen en gemeten waarden. Met `showExtraData: true` verschijnt onder het huis ook het dashboard.
 
-![Huidige woning met dakkapel, zonnepanelen en warmtepomp](assets/day-dormer-interior.png)
+![Woning op de spiegel met zonneproductie, woningverbruik en dagtotalen](docs/images/house-mirror.jpg)
 
 ## Installeren
 
@@ -80,7 +80,6 @@ De dagtotalen gebruiken de tijdzone van de spiegel. Als de eerste meting pas na 
 
 Van **6 december tot en met 5 januari** verschijnen de groene kerstboom met twinkelende lampjes, de arrenslee en het neonbord. De periode keert jaarlijks terug. Gebruik dag-maand voor beide datums. De versiering verdwijnt aan het begin van `christmasEnd`, in de ingestelde tijdzone van de spiegel. Met `showChristmas: false` schakel je de versiering uit.
 
-![De kerstboom, de arrenslee op het dak en het neonbord in het raam](docs/images/christmas-v1.jpg)
 
 ## Vuurwerk
 

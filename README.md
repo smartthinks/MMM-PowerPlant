@@ -11,10 +11,10 @@ English is the default language. Dutch, German and French translations are inclu
 ## House view
 
 <p align="center">
-  <img src="assets/day-dormer-interior.png" alt="Powerplant daytime house artwork" width="760">
+  <img src="docs/images/house-mirror.jpg" alt="Mirror field test showing the Christmas house, solar generation, grid readings and energy flows" width="760">
 </p>
 
-Display the house, energy flows and selected status balloons. Each balloon can be switched independently from its device.
+Photo from a mirror field test with Christmas decorations and actual meter readings. Each balloon can be switched independently from its device.
 
 ## Full dashboard
 
@@ -259,7 +259,6 @@ Daily grid counters persist in `~/.config/magicmirror/powerplant-grid-day.json`.
 
 The green tree with twinkling lights, rooftop sleigh and neon window sign appear from **6 December through 5 January** each year. Enter both dates as day-month. Decorations disappear at the start of `christmasEnd` in the configured mirror time zone. Set `showChristmas: false` to disable them.
 
-![Christmas decorations in the house view](docs/images/christmas-v1.jpg)
 
 ## Fireworks
 
