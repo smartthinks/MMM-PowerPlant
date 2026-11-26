@@ -6,6 +6,9 @@ See how solar generation, grid import and export, and home consumption relate to
 
 English is the default language. Dutch, German and French translations are included.
 
+![Voorbeeld](https://github.com/smartthinks/MMM-PowerPlant/docs/images/powerplant-house.gif)
+
+
 [Christmas](#christmas) · [Fireworks](#fireworks) · [Nederlandse handleiding](README.nl.md)
 
 ## House view
